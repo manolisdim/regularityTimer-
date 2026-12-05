@@ -31,12 +31,35 @@ async function open(browser){
   }, RALLY);
   return page;
 }
+// τα επίσημα δευτερόλεπτα ανοίγουν και ξανακλείνουν: κάθε 3' κρατάμε ό,τι είναι φανερό (data/results_open.json + Firebase /tc/<N>/res)
+const OPEN = {};
+async function grabResults(){
+  try {
+    const j = await (await fetch(`https://rest.anube.es/rallyrest/default/api/total_scoring/${RALLY}.json?rally=rally${RALLY}&port=auto`)).json();
+    let added = 0;
+    for (const r of j.event.data.total_scoring){
+      const sec = String(r.seconds || "");
+      if (!sec || sec.includes("-") && !/\d/.test(sec) || sec.includes("***")) continue;
+      const k = r.section + "", p = r.participant + "";
+      OPEN[k] = OPEN[k] || {};
+      if (OPEN[k][p] !== sec){ OPEN[k][p] = sec; added++; }
+    }
+    if (added){
+      fs.writeFileSync("data/results_open.json", JSON.stringify({ t: Date.now(), res: OPEN }));
+      await fetch(`${FB}/tc/${RALLY}/res.json`, { method: "PATCH", body: JSON.stringify(OPEN) });
+      console.log("results: +" + added);
+    }
+  } catch(e){ console.log("results", e.message); }
+}
 (async () => {
   const browser = await puppeteer.launch({ headless: true, args: ["--no-sandbox", "--disable-dev-shm-usage"] });
   let page = await open(browser);
   const end = Date.now() + MINUTES * 60000;
+  let loop = 0;
+  await grabResults();
   while (Date.now() < end){
     await new Promise(r => setTimeout(r, 60000));
+    if (++loop % 3 === 0) await grabResults();
     let st = {};
     try {
       st = await page.evaluate(() => {
