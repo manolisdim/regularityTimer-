@@ -39,7 +39,7 @@ async function grabResults(){
     let added = 0;
     for (const r of j.event.data.total_scoring){
       const sec = String(r.seconds || "");
-      if (!sec || sec.includes("-") && !/\d/.test(sec) || sec.includes("***")) continue;
+      if (!/\d/.test(sec) || sec.includes("***")) continue;   // κρυφή ειδική: «-,-,-» · δεν πέρασε: «,,,»
       const k = r.section + "", p = r.participant + "";
       OPEN[k] = OPEN[k] || {};
       if (OPEN[k][p] !== sec){ OPEN[k][p] = sec; added++; }
