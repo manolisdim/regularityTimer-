@@ -63,10 +63,10 @@ async function fetchAll(){
   } catch(e){ err = "Χωρίς σύνδεση με τα δεδομένα TC"; }
 }
 
-// ειδική του co-driver → ειδική του Anube: «RT12 …» → «T12»
+// ειδική του co-driver → ειδική του Anube: «RT12 …» / «RS6 …» → «T12» / «T06»
 function secFor(st){
   if (!st || !secs) return null;
-  const m = String(st.name || "").match(/RT\s*0*(\d+)/i) || String(st.name || "").match(/^T\s*0*(\d+)/i);
+  const m = String(st.name || "").match(/R[TS]\s*0*(\d+)/i) || String(st.name || "").match(/^T\s*0*(\d+)/i);
   if (!m) return null;
   const nm = "T" + String(m[1]).padStart(2, "0");
   return secs[nm] || secs["T" + m[1]] || null;
