@@ -1109,6 +1109,12 @@ if(S.preset3!==RALLY3.id){const keep=S.preset3&&S.preset3.startsWith('xeimerino2
   else{S.stages=RALLY3.ss.map(x=>({id:x.id,name:x.nm,start:null,mode:'segs',segs:x.segs,points:[],pass:[],idx:0,rb:{sec:x.sec,off:0}}));S.active='rs1';S.nav=null;}
   S.preset3=RALLY3.id;save();}
 
+/* Νυκτερινό Classic Rally 2026 (12–13/12): RS1–RS13 ΜΩΤ από το Παράρτημα Δ.Π./Μ.Ω.Τ. Σκέλους 1, τέλος στο «Τέλος Δοκιμασίας».
+   Ώρες εκκίνησης προσυμπληρωμένες από TC0 16:49:00 (+ ώρα της εκφώνησης) — αλλάζουν χειροκίνητα. Χωρίς road book (rb.sec=-1). */
+const RALLY4={id:'nykterino2026-v1',ss:[{"id": "rs1", "nm": "RS1 · Πάσιο", "start": 1797088740000, "segs": [{"to": 2432, "v": 35}, {"to": 5652, "v": 46}, {"to": 6530, "v": 48}]}, {"id": "rs2", "nm": "RS2 · Μ. Βάλτος", "start": 1797089940000, "segs": [{"to": 1977, "v": 42}, {"to": 4410, "v": 50}, {"to": 6017, "v": 42}, {"to": 7968, "v": 50}, {"to": 9070, "v": 30}]}, {"id": "rs3", "nm": "RS3 · Λεχώβα", "start": 1797091440000, "segs": [{"to": 3241, "v": 36}, {"to": 4178, "v": 30}, {"to": 6521, "v": 40}]}, {"id": "rs4", "nm": "RS4 · Καστράκι", "start": 1797093000000, "segs": [{"to": 530, "v": 33}, {"to": 2450, "v": 39}, {"to": 4076, "v": 48}]}, {"id": "rs5", "nm": "RS5 · Ασπρόκαμπος", "start": 1797094140000, "segs": [{"to": 2522, "v": 46}, {"to": 5819, "v": 48}, {"to": 8576, "v": 50}, {"to": 10081, "v": 42}]}, {"id": "rs6", "nm": "RS6 · Εξοχή", "start": 1797097440000, "segs": [{"to": 2132, "v": 38}, {"to": 3561, "v": 48}, {"to": 7438, "v": 46}, {"to": 8500, "v": 38}, {"to": 12082, "v": 42}]}, {"id": "rs7", "nm": "RS7 · Μάναρης", "start": 1797102600000, "segs": [{"to": 679, "v": 36}, {"to": 4902, "v": 48}, {"to": 5887, "v": 50}]}, {"id": "rs8", "nm": "RS8 · Βλαχοκερασιά", "start": 1797103500000, "segs": [{"to": 3438, "v": 45}, {"to": 5458, "v": 48}, {"to": 7691, "v": 44}, {"to": 14764, "v": 46}]}, {"id": "rs9", "nm": "RS9 · Σκιρίτιδα", "start": 1797110340000, "segs": [{"to": 2697, "v": 46}, {"to": 4600, "v": 44}, {"to": 10244, "v": 37}, {"to": 10829, "v": 25}, {"to": 11725, "v": 32}, {"to": 12172, "v": 28}, {"to": 14233, "v": 35}, {"to": 18462, "v": 50}, {"to": 18731, "v": 35}, {"to": 19284, "v": 40}]}, {"id": "rs10", "nm": "RS10 · Ασέα", "start": 1797113160000, "segs": [{"to": 2256, "v": 40}, {"to": 3954, "v": 48}, {"to": 7269, "v": 40}]}, {"id": "rs11", "nm": "RS11 · Λιμποβίτσι", "start": 1797117240000, "segs": [{"to": 1148, "v": 47}, {"to": 4711, "v": 44}, {"to": 7064, "v": 37}, {"to": 13644, "v": 38}, {"to": 20038, "v": 50}, {"to": 20902, "v": 30}, {"to": 21769, "v": 50}, {"to": 22177, "v": 32}, {"to": 24286, "v": 38}]}, {"id": "rs12", "nm": "RS12 · Μάτι", "start": 1797121740000, "segs": [{"to": 1561, "v": 38}, {"to": 3204, "v": 43}, {"to": 9448, "v": 45}]}, {"id": "rs13", "nm": "RS13 · Καστανιά", "start": 1797123600000, "segs": [{"to": 1527, "v": 46}, {"to": 5729, "v": 44}, {"to": 7883, "v": 31}, {"to": 10908, "v": 36}, {"to": 12889, "v": 50}]}]};
+if(S.preset4!==RALLY4.id){S.stages=RALLY4.ss.map(x=>({id:x.id,name:x.nm,start:x.start,mode:'segs',segs:x.segs,points:[],pass:[],idx:0,rb:{sec:-1,off:0}}));
+  S.active='rs1';S.nav=null;S.preset4=RALLY4.id;save();}
+
 // a new road book replaces the old ones: edits and stage links by section index no longer apply
 BOOK.forEach((sec,i)=>sec.rows.forEach((r,j)=>{r._o={total:r.total,partial:r.partial};const e=S.rbEdits[i+':'+j];if(e){r.total=e.total;r.partial=e.partial;}}));
 /* ---------- roadbook viewer: whole book, a book section, or one stage ---------- */
@@ -1577,7 +1583,7 @@ window.RegApp={parseLine,parseSegs,parsePoints,pts,idealTimeAt,idealDistAt,act,m
 })();
 </script>
 <script>
-window.APP_VER='v54 · 05/12 · TC Anube: RS1–RS14 ↔ T01–T14';
+window.APP_VER='v55 · 12/12 · Νυκτερινό Classic Rally: RS1–RS13';
 if('serviceWorker' in navigator){
   navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{
     // look for a new version whenever the app comes back to the screen
